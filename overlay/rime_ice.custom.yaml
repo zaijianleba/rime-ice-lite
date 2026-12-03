@@ -1,0 +1,31 @@
+# Rime Custom
+# encoding: utf-8
+#
+# 个人定制配置 - 雾凇拼音
+
+patch:
+  # ===== 个人词库学习 =====
+  translator/enable_user_dict: true
+  translator/enable_sentence: true
+  translator/enable_word_completion: true
+
+  # ===== 候选词数量 =====
+  menu/page_size: 7
+
+  # ===== 候选排序 =====
+  translator/initial_quality: 1.2
+
+  # ===== 模糊音（打错拼音自动纠错）=====
+  # 在 speller/algebra 追加模糊音规则
+  # 让打错的拼音也能出正确的候选词
+  speller/algebra/+:
+    # 声母模糊（最常见的口音错误）
+    - derive/^([zcs])h/$1/          # zh→z, ch→c, sh→s（南方口音）
+    - derive/^([zcs])([^h])/$1h$2/  # z→zh, c→ch, s→sh（反向也认）
+    - derive/^l/n/                  # l→n（奶/来 不分）
+    - derive/^n/l/                  # n→l
+    # 韵母模糊（前后鼻音不分）
+    - derive/eng$/en/               # eng→en（风/分 不分）
+    - derive/en$/eng/               # en→eng
+    - derive/ing$/in/               # ing→in（星/心 不分）
+    - derive/in$/ing/               # in→ing

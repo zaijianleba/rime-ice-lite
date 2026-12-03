@@ -1,0 +1,7 @@
+# Rime Custom - 只保留一个方案
+# https://github.com/iDvel/rime-ice 默认会列出 11 个方案，
+# 全部预编译会让内存涨到 60MB+、磁盘 213MB。
+# 这里只留 rime_ice（雾凇拼音·全拼），实测 30MB 内存 / 168MB 磁盘。
+patch:
+  schema_list:
+    - schema: rime_ice               # 雾凇拼音（全拼）

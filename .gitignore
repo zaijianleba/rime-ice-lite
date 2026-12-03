@@ -1,0 +1,29 @@
+# Rime 编译产物 —— 不提交
+build/
+*.bin
+*.userdb/
+userdb/
+
+# 个人运行时数据
+*.userdb.txt
+installation.yaml
+sync/
+*.log
+
+# 生成的中间文件（由 build_my_dict.py 产出）
+my.dict.yaml
+mined_chat_words.txt
+my_new_words.txt
+my_words_final.txt
+
+# 系统 / 编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# 个人私有词表（公司/地名/车名/账号，不公开）
+my_words.local.txt
