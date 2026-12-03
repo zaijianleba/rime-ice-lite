@@ -202,8 +202,11 @@ if ($git) {
     # resulting files are checked instead.
     $prevEAP = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    $mirrors = @($RimeIce, 'https://ghfast.top/https://github.com/iDvel/rime-ice.git',
-                 'https://gh-proxy.com/https://github.com/iDvel/rime-ice.git')
+    # Mirror order matters: ghfast.top often times out (20s+), gh-proxy.com is
+    # usually fast. Each mirror is tried direct-first, then via system proxy.
+    $mirrors = @($RimeIce,
+                 'https://gh-proxy.com/https://github.com/iDvel/rime-ice.git',
+                 'https://ghfast.top/https://github.com/iDvel/rime-ice.git')
     $variants = @(@('-c', 'http.proxy=', '-c', 'https.proxy='), @())
     $n = 0
     foreach ($m in $mirrors) {
@@ -224,6 +227,7 @@ if (-not $got) {
     $zip = Join-Path $env:TEMP 'rime-ice.zip'
     Remove-Item $zip -Force -EA SilentlyContinue
     foreach ($u in @('https://codeload.github.com/iDvel/rime-ice/zip/refs/heads/main',
+                     'https://gh-proxy.com/https://codeload.github.com/iDvel/rime-ice/zip/refs/heads/main',
                      'https://ghfast.top/https://codeload.github.com/iDvel/rime-ice/zip/refs/heads/main')) {
         try {
             Write-Host "     download $u"

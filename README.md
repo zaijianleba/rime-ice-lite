@@ -39,7 +39,14 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 或者不下载，直接跑：
 
 ```powershell
-irm https://raw.githubusercontent.com/zaijianleba/rime-ice-lite/main/install.ps1 | iex
+irm https://fastly.jsdelivr.net/gh/zaijianleba/rime-ice-lite@main/install.ps1 | iex
+```
+
+`raw.githubusercontent.com` 在国内多数网络下访问不了，上面这条用的是 jsdelivr 的 Fastly 节点，
+国内可直连。如果还是不通，换成 GitHub 代理：
+
+```powershell
+irm https://gh-proxy.com/https://raw.githubusercontent.com/zaijianleba/rime-ice-lite/main/install.ps1 | iex
 ```
 
 装完按 `Ctrl+Space` 切到 Rime。首次编译要等 2–5 分钟。
