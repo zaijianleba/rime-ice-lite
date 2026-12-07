@@ -49,7 +49,9 @@ irm https://fastly.jsdelivr.net/gh/zaijianleba/rime-ice-lite@main/install.ps1 | 
 irm https://gh-proxy.com/https://raw.githubusercontent.com/zaijianleba/rime-ice-lite/main/install.ps1 | iex
 ```
 
-装完按 `Ctrl+Space` 切到 Rime。首次编译要等 2–5 分钟。
+装完先按 Windows 的 `Win+Space`，在系统输入法列表中选择 **Rime**。进入 Rime 后，`Ctrl+Space` 可切换中英文。首次编译要等 2–5 分钟。
+
+安装包内置了一份个人词库。若电脑无法访问 Python 包源，安装仍可完成；安装后若要重新生成个人词库，再安装 `pypinyin` 即可。
 
 ### 参数
 

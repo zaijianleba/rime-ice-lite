@@ -326,9 +326,31 @@ Py (Join-Path $ToolsDir 'patch_dict.py') (Join-Path $RimeDir 'rime_ice.dict.yaml
 Py -c "import pypinyin" 2>$null
 if ($LASTEXITCODE -ne 0) {
     Say '    installing pypinyin ...'
+    $prevEAP = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     Py -m pip install -q pypinyin
+    $pipExit = $LASTEXITCODE
+    $ErrorActionPreference = $prevEAP
+    if ($pipExit -ne 0) {
+        $bundledDict = Join-Path $OverlayDir 'my.dict.yaml'
+        if (Test-Path $bundledDict) {
+            Warn 'pypinyin unavailable, using bundled personal dictionary'
+            Copy-Item $bundledDict (Join-Path $RimeDir 'my.dict.yaml') -Force
+        } else {
+            Die 'pypinyin is unavailable and no bundled personal dictionary was found'
+        }
+    }
 }
-Py (Join-Path $ToolsDir 'build_my_dict.py') (Join-Path $RimeDir 'my_words.txt') $(if (Test-Path (Join-Path $RimeDir 'my_words.local.txt')) { Join-Path $RimeDir 'my_words.local.txt' })
+if (Test-Path (Join-Path $RimeDir 'my.dict.yaml')) {
+    $hasPinyin = $false
+    Py -c "import pypinyin" 2>$null
+    if ($LASTEXITCODE -eq 0) { $hasPinyin = $true }
+    if ($hasPinyin) {
+        Py (Join-Path $ToolsDir 'build_my_dict.py') (Join-Path $RimeDir 'my_words.txt') $(if (Test-Path (Join-Path $RimeDir 'my_words.local.txt')) { Join-Path $RimeDir 'my_words.local.txt' })
+    }
+} else {
+    Py (Join-Path $ToolsDir 'build_my_dict.py') (Join-Path $RimeDir 'my_words.txt') $(if (Test-Path (Join-Path $RimeDir 'my_words.local.txt')) { Join-Path $RimeDir 'my_words.local.txt' })
+}
 if (-not (Test-Path (Join-Path $RimeDir 'my.dict.yaml'))) { Die 'my.dict.yaml was not generated' }
 Ok 'personal dictionary ready'
 

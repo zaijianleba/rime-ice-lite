@@ -29,3 +29,7 @@ patch:
     - derive/en$/eng/               # en→eng
     - derive/ing$/in/               # ing→in（星/心 不分）
     - derive/in$/ing/               # in→ing
+
+  # 笔记本快捷键：在 Rime 内切换中英文
+  key_binder/bindings/+:
+    - { when: always, accept: Control+space, toggle: ascii_mode }
